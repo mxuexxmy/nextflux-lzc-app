@@ -1,0 +1,48 @@
+{
+  "name": "Nextflux",
+  "package": "xyz.mxue.nextflux",
+  "description": "使用 React + Vite 构建的Miniflux现代 RSS 阅读器客户端。",
+  "homepage": "https://github.com/electh/nextflux",
+  "author": "electh",
+  "app_features": [],
+  "subdomain": "nextflux",
+  "version": "0.0.1",
+  "iconPath": "lzc-app-icon.png",
+  "composePath": "docker-compose.yml",
+  "unsupported_platforms": [],
+  "lastRouteType": "from_compose",
+  "port_mappings": {
+    "miniflux_80_8080": {
+      "use": true,
+      "type": "http",
+      "path": "/miniflux",
+      "targetPath": "/"
+    },
+    "nextflux_3000_3000": {
+      "use": true,
+      "type": "http",
+      "path": "/",
+      "targetPath": "/"
+    }
+  },
+  "image_miniflux_miniflux_latest": {
+    "originalImage": "miniflux/miniflux:latest",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/miniflux/miniflux:3cc5a41105d04f1f",
+    "timestamp": "2025-03-15T14:03:02.194Z"
+  },
+  "image_postgres_17-alpine": {
+    "originalImage": "postgres:17-alpine",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/library/postgres:0ae695e3d11c7cc8",
+    "timestamp": "2025-03-15T14:03:15.767Z"
+  },
+  "miniflux-db_volume_miniflux-db_/var/lib/postgresql/data_action": "emptyDir",
+  "miniflux-db_volume_/var/lib/postgresql/data_location": "app_data",
+  "image_electh_nextflux_latest": {
+    "originalImage": "electh/nextflux:latest",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/electh/nextflux:1e947baa57261e10",
+    "timestamp": "2025-03-15T14:03:34.273Z"
+  }
+}

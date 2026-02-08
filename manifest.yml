@@ -1,0 +1,54 @@
+lzc-sdk-version: "0.1"
+name: Nextflux
+package: xyz.mxue.nextflux
+version: 0.0.1
+description: 使用 React + Vite 构建的Miniflux现代 RSS 阅读器客户端。
+homepage: https://github.com/electh/nextflux
+author: electh
+application:
+  subdomain: nextflux
+  background_task: false
+  multi_instance: false
+  gpu_accel: false
+  kvm_accel: false
+  usb_accel: false
+  routes:
+    - /miniflux=http://miniflux.xyz.mxue.nextflux.lzcapp:8080/
+    - /=http://nextflux.xyz.mxue.nextflux.lzcapp:3000/
+services:
+  miniflux:
+    image: registry.lazycat.cloud/mxuexxmy/miniflux/miniflux:3cc5a41105d04f1f
+    environment:
+      - DATABASE_URL=postgres://miniflux:secret@miniflux-db/miniflux?sslmode
+      - RUN_MIGRATIONS=1
+      - CREATE_ADMIN=1
+      - DISABLE_HSTS=1
+      - ADMIN_USERNAME=admin
+      - ADMIN_PASSWORD=test123
+    depends_on:
+      - db
+    health_check:
+      test:
+        - CMD
+        - /usr/bin/miniflux
+        - -healthcheck
+        - auto
+  miniflux-db:
+    image: registry.lazycat.cloud/mxuexxmy/library/postgres:0ae695e3d11c7cc8
+    environment:
+      - POSTGRES_USER=miniflux
+      - POSTGRES_PASSWORD=secret
+      - POSTGRES_DB=miniflux
+    binds:
+      - /lzcapp/var/data:/var/lib/postgresql/data
+    health_check:
+      test:
+        - CMD
+        - pg_isready
+        - -U
+        - miniflux
+      start_period: 10s
+  nextflux:
+    image: registry.lazycat.cloud/mxuexxmy/electh/nextflux:1e947baa57261e10
+    depends_on:
+      - miniflux
